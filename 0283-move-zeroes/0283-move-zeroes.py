@@ -3,13 +3,9 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
+        zero_index = 0
         for i in range(0,len(nums)):
-            if(nums[i] != 0):
-                continue
-            j=i+1
-            while (j<len(nums) and nums[j] == 0):
-                j+=1
-            if(j<len(nums)):
-                nums[i],nums[j] = (nums[j],nums[i])
-            
-                     
+            if nums[i] != 0 :
+                if i != zero_index : 
+                    nums[i], nums[zero_index] = nums[zero_index], nums[i]
+                zero_index += 1                 
